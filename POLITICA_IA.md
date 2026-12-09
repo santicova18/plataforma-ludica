@@ -11,8 +11,15 @@ Me comprometo a cumplir las siguientes reglas durante el desarrollo de este proy
 
 | Comandos que el agente puede ejecutar sin confirmación | Comandos que requieren mi confirmación |
 | --- | --- |
-| (complete) | (complete) |
+| `pytest -v`, `ruff check .`, lectura de archivos y estado de git | `git commit`, `git push`, instalación de dependencias y eliminación de archivos |
 
 **Nombre:** Santiago Nadin Coronado Vasquez
 
-**Fecha:** (complete)
+**Fecha:** 2026-12-09
+
+## Aceptación
+
+Leí esta política y la acepto. Respondo por todo lo que entrego, lo haya escrito o no la IA.
+
+- Nombre: Santiago Nadin Coronado Vasquez
+- Fecha: 2026-12-09
