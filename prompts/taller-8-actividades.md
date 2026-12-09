@@ -140,3 +140,40 @@ python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/te
 ```
 
 **Resultado:** Necesitó 1 intento. Se crearon `app/esquemas.py`, `app/servicios/actividades.py`, `app/rutas/actividades.py` y se registró el router en `app/main.py`. Las 19 pruebas (incluidas las 12 de `tests/aceptacion/test_actividades.py`) pasaron y Ruff no reportó errores.
+
+## Contenido inicial
+
+**Objetivo:** cargar 3 actividades de 5 preguntas del curso.
+
+**Herramienta y modelo:** Antigravity CLI con el modelo Gemini 4 Hydrogen (Medium).
+
+**Prompt:**
+
+```markdown
+## Rol
+Actúa como desarrollador backend y diseñador de contenidos educativos para niños de 6 a 10 años.
+
+## Objetivo
+Crear en app/datos_iniciales.py la función cargar_datos_iniciales(sesion), que carga el contenido inicial del curso Lectura, y llamarla en el ciclo de vida de app/main.py después de crear_tablas().
+
+## Contexto
+Lee AGENTS.md, specs/encargo.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/main.py y tests/aceptacion/test_datos_iniciales.py.
+
+## Restricciones
+- Carga una clase con un código de 6 caracteres, 3 niños con alias de animales y avatares de la lista de specs/respuestas-cliente.md, y 3 actividades de 5 preguntas cada una, con su descripción.
+- Las preguntas siguen los temas y los ejemplos de specs/encargo.md, tienen 3 o 4 opciones y una sola respuesta correcta.
+- Solo carga los datos si la base de datos no tiene ninguna clase, para que al ejecutarla dos veces no se duplique nada.
+- Todos los datos son ficticios y los alias no son nombres de personas.
+- No modifiques ningún archivo de la carpeta tests.
+
+## Formato de salida
+Antes de escribir código, muestra los títulos de las 3 actividades y sus 15 preguntas con sus opciones y la respuesta correcta, y espera mi aprobación.
+
+## Ejemplo
+Actividad 1: «El colibrí y la flor dorada». Pregunta: «¿Qué animal era Tito?». Opciones: Un colibrí, Un búho, Una rana. Respuesta correcta: Un colibrí.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_datos_iniciales.py, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+
+**Resultado:** Se revisaron las 15 preguntas de comprensión lectora para niños de 6 a 10 años (0 correcciones necesarias; todas con respuesta única y lenguaje claro). Se creó `app/datos_iniciales.py` con carga idempotente y se integró en el `lifespan` de `app/main.py`. Las 21 pruebas pasaron y Ruff no reportó errores.
