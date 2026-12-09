@@ -62,3 +62,5 @@ desarrollador.
 ## Lecciones aprendidas
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
+
+- Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (`B008`).
