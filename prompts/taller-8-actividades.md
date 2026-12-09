@@ -95,3 +95,48 @@ python -m pytest -v pasa todas las pruebas existentes, ruff check . no reporta e
 ```
 
 **Resultado:** Se crearon las 5 tablas en `app/modelos/__init__.py`, la conexión y sesión en `app/db.py`, el ciclo de vida `lifespan` en `app/main.py` y el diagrama `erDiagram` en `specs/plan.md`. Las 7 pruebas existentes pasaron y Ruff no reportó errores.
+
+## API de actividades
+
+**Objetivo:** implementar el CRUD de actividades hasta que pasen las pruebas de aceptación.
+
+**Herramienta y modelo:** Antigravity CLI con el modelo Gemini 4 Hydrogen (Medium).
+
+**Prompt:**
+
+```markdown
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI y SQLModel.
+
+## Objetivo
+Implementar la API de actividades de la historia H1: crear, listar, consultar, actualizar y eliminar actividades con sus preguntas, según el contrato.
+
+## Contexto
+Lee AGENTS.md, la historia H1 de specs/spec.md, app/modelos/__init__.py, app/db.py, tests/aceptacion/conftest.py y tests/aceptacion/test_actividades.py. Las pruebas son el contrato: si el código y la prueba no coinciden, se corrige el código.
+Contrato de la API:
+- GET /api/actividades: 200 con la lista de actividades ordenadas por orden, cada una con sus preguntas.
+- POST /api/actividades: 201 con la actividad creada, su id y el id de cada pregunta.
+- GET /api/actividades/{id}: 200, o 404 si no existe.
+- PUT /api/actividades/{id}: 200 y reemplaza titulo, descripcion, orden y preguntas, o 404 si no existe.
+- DELETE /api/actividades/{id}: 204 y elimina también sus preguntas, o 404 si no existe.
+- Responde 422 si el titulo está vacío, si hay menos de 5 preguntas, si una pregunta tiene menos de 3 o más de 4 opciones, o si la respuesta correcta no está entre las opciones.
+
+## Restricciones
+- La lógica va en app/servicios/actividades.py y las rutas en app/rutas/actividades.py, sin lógica de negocio. El router se registra en app/main.py.
+- Las validaciones se declaran en esquemas de Pydantic para que FastAPI responda 422.
+- El router usa tags=["Actividades"], para que /docs agrupe las operaciones en la sección Actividades.
+- La sesión se recibe con Annotated[Session, Depends(obtener_sesion)], porque Ruff rechaza Depends como valor por defecto (regla B008).
+- No modifiques ningún archivo de la carpeta tests.
+- No agregues dependencias.
+
+## Formato de salida
+Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
+
+## Ejemplo
+POST /api/actividades con {"titulo": "El zorro y el bosque", "orden": 1, "preguntas": [{"enunciado": "¿De qué color era la capa del zorro del cuento?", "opciones": ["Roja", "Azul", "Verde"], "respuesta_correcta": "Roja"}, y cuatro preguntas más]} responde 201 con la misma actividad, su id y el id de cada pregunta.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_actividades.py, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+
+**Resultado:** Necesitó 1 intento. Se crearon `app/esquemas.py`, `app/servicios/actividades.py`, `app/rutas/actividades.py` y se registró el router en `app/main.py`. Las 19 pruebas (incluidas las 12 de `tests/aceptacion/test_actividades.py`) pasaron y Ruff no reportó errores.
