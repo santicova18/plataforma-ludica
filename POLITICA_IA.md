@@ -11,8 +11,8 @@ Me comprometo a cumplir las siguientes reglas durante el desarrollo de este proy
 
 | Comandos que el agente puede ejecutar sin confirmación | Comandos que requieren mi confirmación |
 | --- | --- |
-| (complete) | (complete) |
+| Comandos para ver archivos y carpetas que estén dentro del entorno de trabajo | Comandos para modificar los archivos que estén dentro del área de trabajo |
 
 **Nombre:** Santiago Nadin Coronado Vasquez
 
-**Fecha:** (complete)
+**Fecha:** 2026-12-10
