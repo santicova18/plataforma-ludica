@@ -99,7 +99,7 @@ Como docente, quiero consultar las métricas de progreso de los niños de mi cla
 
 ## Criterios de terminado
 
-- Todas las historias H1 a H6 tienen criterios Dado/Cuando/Entonces verificables y alineados con `specs/respuestas-cliente.md`.
+- Todas las historias H1 a H6 tienen criterios Dado/Cuando/Entonces verificables y alineados con `specs/respuestas-clientes.md`.
 - Las pruebas de aceptación de `tests/aceptacion/` pasan al 100 % sin modificar los archivos de prueba.
 - `ruff check .` no reporta errores.
 - El código está integrado en `main` mediante pull request con CI en verde y desplegado en Render.
