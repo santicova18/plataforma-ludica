@@ -11,6 +11,7 @@ Especificación del MVP, modelo de datos, API de actividades (`/api/actividades`
 | 2026-12-09 | Separar esquemas Pydantic (`app/esquemas.py`), servicio (`app/servicios/actividades.py`) y rutas (`app/rutas/actividades.py`) | Mantiene la arquitectura por capas definida en `AGENTS.md` y permite validar entradas con 422 antes de llegar al servicio. |
 | 2026-12-09 | Ejecutar carga inicial idempotente en `lifespan` verificando si existe alguna `Clase` | En Render el disco es efímero en cada despliegue; comprobar si hay clases evita duplicar datos al reiniciar. |
 | 2026-12-09 | Almacenar el cuento corto de cada actividad de Lectura en `Actividad.descripcion` | Permite presentar el texto de lectura junto con sus 5 preguntas de comprensión sin cambiar el contrato de datos. |
+| 2026-12-10 | Crear las tablas SQLModel durante el `lifespan` y obtener sesiones por petición | Inicializa el esquema al arrancar y habilita el acceso a la base configurable con `DATABASE_URL`. |
 
 ## Siguiente paso
 

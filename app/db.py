@@ -1,6 +1,7 @@
 """Configuración de la base de datos y sesiones con SQLModel."""
 
 import os
+from collections.abc import Generator
 
 from sqlmodel import Session, SQLModel, create_engine
 
@@ -17,7 +18,7 @@ def crear_tablas() -> None:
     SQLModel.metadata.create_all(motor)
 
 
-def obtener_sesion():
+def obtener_sesion() -> Generator[Session, None, None]:
     """Entrega una sesión de base de datos por petición."""
     with Session(motor) as sesion:
         yield sesion

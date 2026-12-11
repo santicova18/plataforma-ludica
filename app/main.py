@@ -1,5 +1,6 @@
 """Punto de entrada de la aplicación FastAPI."""
 
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -16,7 +17,7 @@ CARPETA_APP = Path(__file__).resolve().parent
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Inicializa la base de datos y carga datos iniciales al arrancar."""
     crear_tablas()
     with Session(motor) as sesion:

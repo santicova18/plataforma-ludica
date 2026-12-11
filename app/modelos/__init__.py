@@ -11,7 +11,7 @@ class Clase(SQLModel, table=True):
 
     id: int | None = Field(default=None, primary_key=True)
     nombre: str
-    codigo: str = Field(max_length=6, unique=True)
+    codigo: str = Field(min_length=6, max_length=6, unique=True)
 
 
 class Nino(SQLModel, table=True):
@@ -37,7 +37,7 @@ class Pregunta(SQLModel, table=True):
 
     id: int | None = Field(default=None, primary_key=True)
     enunciado: str
-    opciones: list[str] = Field(sa_column=Column(JSON))
+    opciones: list[str] = Field(sa_column=Column(JSON, nullable=False))
     respuesta_correcta: str
     actividad_id: int = Field(foreign_key="actividad.id")
 
