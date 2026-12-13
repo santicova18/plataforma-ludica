@@ -81,7 +81,8 @@ La dirección pública configurada en `app/proyecto.py` es:
 
 ## Limitaciones conocidas
 
-- El plan gratuito de Render puede suspender el servicio y el disco de SQLite es efímero: los datos se recrean con la carga inicial en un despliegue nuevo.
+- El plan gratuito de Render puede suspender el servicio y el disco de SQLite es efímero: los datos se recrean con la carga inicial en un despliegue nuevo, de modo que se pierden los intentos y el contenido y el docente se crean de nuevo al iniciar.
+- `GET /api/actividades` es público y muestra las respuestas correctas; los aciertos de cada intento los envía el navegador, así que la plataforma no está pensada para evaluaciones con calificación oficial.
 - Si el niño abandona una actividad antes de la última pregunta, el intento no se registra.
 - Las actividades son de selección múltiple con 3 o 4 opciones; no hay arrastrar y soltar, micrófono ni otros tipos interactivos.
 - No hay recuperación de contraseña del docente ni varios cursos en la misma instancia.
