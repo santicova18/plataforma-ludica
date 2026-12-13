@@ -25,6 +25,14 @@ class Nino(SQLModel, table=True):
     clase_id: int = Field(foreign_key="clase.id")
 
 
+class Docente(SQLModel, table=True):
+    """Docente que administra las actividades del curso."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True)
+    hash_contrasena: str
+
+
 class Mision(SQLModel, table=True):
     """Misión que agrupa actividades de lectura y otorga una insignia."""
 
