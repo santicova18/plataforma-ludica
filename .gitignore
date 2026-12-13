@@ -21,3 +21,11 @@ entregas/*.pdf
 .DS_Store
 Thumbs.db
 .idea/
+
+# Material local del taller 9 y evidencias temporales
+paquete-taller9.zip
+paquete-taller9/
+.agente_plan.md
+.evidencias_tmp/
+CoronadoSantiagoTaller9.pdf
+Guía del taller 9 producto mínimo viable de la plataforma lúdica.pdf

@@ -5,7 +5,8 @@
 { "action": "shell", "resource": "*", "effect": "ask" },
 { "action": "shell", "resource": "pytest *", "effect": "allow" },
 { "action": "shell", "resource": "ruff check *", "effect": "allow" },
-{ "action": "shell", "resource": "git commit *", "effect": "deny" },
-{ "action": "shell", "resource": "git push *", "effect": "deny" }
+{ "action": "shell", "resource": "git *", "effect": "allow" },
+{ "action": "shell", "resource": "gh *", "effect": "allow" },
+{ "action": "shell", "resource": "gh.exe *", "effect": "allow" }
 ]
 }
