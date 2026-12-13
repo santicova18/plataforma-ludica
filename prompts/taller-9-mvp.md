@@ -54,9 +54,13 @@ Bitácora de los prompts usados con el agente de IA, los resultados obtenidos y 
 
 **Prompt usado:** implementar `GET /api/reporte` y `/docente/reporte` con intentos, actividades distintas completadas, tiempo total de juego y filtro por alias.
 
-**Resultados:** pendiente de completar en esta actividad.
+**Resultados:**
+- Fase roja: 5 pruebas fallaron por la ausencia de `/api/reporte` y `/docente/reporte`.
+- Fase verde: 70 pruebas aprobadas y `ruff check .` sin errores.
+- Prueba funcional: el niño completó una actividad de 5 preguntas con 4 aciertos y 65 segundos; el docente vio en su reporte 1 intento, 1 actividad y 1.1 min.
+- El reporte cuenta actividades distintas sin duplicar y suma la duración de todos los intentos.
 
-**Lecciones:** pendiente de completar en esta actividad.
+**Lecciones:** el filtro por alias debe ser insensible a mayúsculas y el tiempo se presenta en minutos con un decimal, mientras la API conserva los segundos exactos.
 
 ## Actividad 6. Versión 1.0 y recorrido de aceptación
 

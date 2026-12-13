@@ -248,3 +248,23 @@ h1 {
 }
 .insignia-nueva { text-align: center; font-size: 1.05rem; }
 .tarjeta-actividad h3 { margin: 4px 0 8px; color: var(--morado); }
+
+/* Reporte del docente */
+.buscador { margin: 24px 0; text-align: left; }
+.buscador label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--morado); }
+.fila-buscador { display: flex; flex-wrap: wrap; gap: 10px; }
+.fila-buscador input {
+  flex: 1 1 220px;
+  padding: 12px 14px;
+  font: inherit;
+  border: 3px solid var(--turquesa);
+  border-radius: 14px;
+}
+.fila-buscador .boton { flex: 0 0 auto; }
+.tabla-envoltura { overflow-x: auto; background: #fff; border: 3px solid var(--turquesa); border-radius: 18px; }
+.tabla-reporte { width: 100%; border-collapse: collapse; text-align: left; }
+.tabla-reporte th, .tabla-reporte td { padding: 14px 16px; border-bottom: 1px solid #e6def7; }
+.tabla-reporte th { color: #fff; background: var(--morado); }
+.tabla-reporte tbody tr:last-child td { border-bottom: 0; }
+.celda-nino { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.tabla-vacia { text-align: center; color: #6b5f80; }
