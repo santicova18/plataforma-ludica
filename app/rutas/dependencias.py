@@ -21,3 +21,6 @@ def nino_actual(request: Request, sesion: SesionDep) -> Nino:
             detail="Debes entrar con el código de tu clase.",
         )
     return nino
+
+
+NinoDep = Annotated[Nino, Depends(nino_actual)]

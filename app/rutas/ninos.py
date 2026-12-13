@@ -1,12 +1,11 @@
 """Rutas de la API para la entrada y la sesión de los niños."""
 
-from typing import Annotated, Literal
+from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, HTTPException, Request, Response, status
 from pydantic import BaseModel
 
-from app.modelos import Nino
-from app.rutas.dependencias import SesionDep, nino_actual
+from app.rutas.dependencias import NinoDep, SesionDep
 from app.servicios import ninos as servicio_ninos
 
 router = APIRouter(tags=["Niños"])
@@ -28,9 +27,6 @@ class IngresoNino(BaseModel):
     codigo: str
     nino_id: int
     avatar: Avatar
-
-
-NinoDep = Annotated[Nino, Depends(nino_actual)]
 
 
 @router.get("/api/clases/{codigo}/ninos", response_model=list[NinoSalida])

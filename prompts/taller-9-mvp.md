@@ -18,9 +18,13 @@ Bitácora de los prompts usados con el agente de IA, los resultados obtenidos y 
 
 **Prompt usado:** implementar la pantalla de juego con `GET /api/actividades/{id}/jugar`, `POST /api/actividades/{id}/respuestas`, `POST /api/intentos`, las páginas `/juego` y `/juego/{id}`, `juego.js` y `POST /salir`, sin exponer nunca `respuesta_correcta` antes de responder.
 
-**Resultados:** pendiente de completar en esta actividad.
+**Resultados:**
+- Fase roja: 12 pruebas fallaron porque las rutas de juego y los intentos no existían.
+- Fase verde: 46 pruebas aprobadas y `ruff check .` sin errores.
+- Prueba funcional: `/juego` listó las tres actividades; en `/juego/1` una respuesta incorrecta mostró de inmediato «La respuesta correcta es: Un colibrí»; la API `/jugar` no incluyó `respuesta_correcta`.
+- El intento se guarda con la hora de Colombia y la duración real medida por `juego.js`.
 
-**Lecciones:** pendiente de completar en esta actividad.
+**Lecciones:** `Column(DateTime)` es necesario para guardar la fecha sin zona horaria con SQLModel; el servidor debe ser el único que conoce la respuesta correcta y el JavaScript solo la recibe después de responder.
 
 ## Actividad 3. Regla de la mecánica: Misiones e insignias
 
