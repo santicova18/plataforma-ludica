@@ -66,6 +66,10 @@ Bitácora de los prompts usados con el agente de IA, los resultados obtenidos y 
 
 **Prompt usado:** documentar la versión 1.0, actualizar README, STATE.md y AGENTS.md, publicar la etiqueta `v1.0` y ejecutar el recorrido H1–H6 sobre Render.
 
-**Resultados:** pendiente de completar en esta actividad.
+**Resultados:**
+- README reescrito con las 8 secciones exigidas: descripción, funcionalidades, requisitos, ejecución local en PowerShell, pruebas, despliegue, dirección pública y limitaciones conocidas.
+- `VERSION = "1.0.0"` en `app/proyecto.py`, `STATE.md` con el estado y las decisiones del taller, y lecciones nuevas en `AGENTS.md`.
+- Recorrido de aceptación ejecutado con Playwright sobre la instancia local: H1 creó una actividad con 201 desde Swagger autenticado; H2 mostró 3 niños y 3 actividades iniciales; H3 la entrada con código, alias y 6 avatares; H4 la retroalimentación inmediata; H5 «3 de 3 actividades» con insignia; H6 el reporte del docente con 3 intentos, 3 actividades y 2.0 min.
+- En Render el recorrido queda pendiente de `DOCENTE_CONTRASENA`: sin esa variable el docente inicial no se crea y `POST /api/docente/ingreso` responde 401. Las capturas locales quedan en `.evidencias_tmp/local-H1…H6.png`.
 
-**Lecciones:** pendiente de completar en esta actividad.
+**Lecciones:** una aceptación real se demuestra con la URL visible en cada captura y con datos que atraviesan todas las capas; conviene ejecutarla primero en local para separar los defectos del código de los de configuración del despliegue.

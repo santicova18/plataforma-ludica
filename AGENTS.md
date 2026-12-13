@@ -5,7 +5,7 @@ Contexto del proyecto para los agentes de IA. Léalo antes de cualquier cambio.
 ## Proyecto
 
 - Plataforma web lúdica de cursos para niños. Curso: Lectura. Mecánica: Misiones e insignias. Roles: docente y niño; el niño entra con código de clase y avatar, sin correo.
-- Estado real: plantilla base con página de inicio, `/salud`, `/api/proyecto` y PWA; `app/modelos/` y `app/servicios/` están vacíos y el dominio no está implementado. No invente tablas, servicios ni endpoints que no existan.
+- Estado real: versión 1.0.0 con entrada del niño, juego, misiones e insignias, acceso del docente y reporte de progreso. Las 70 pruebas de aceptación están en verde. No invente tablas, servicios ni endpoints que no existan.
 - `app/proyecto.py` es la única fuente de `APRENDIZ`, `CURSO`, `MECANICA`, `URL_PUBLICA` y `VERSION`: la usan la página, la API y `entregar.py`. Cambie ahí, no en las plantillas.
 - `specs/`, `STATE.md` y `POLITICA_IA.md` siguen siendo plantillas con `(complete)`. El contrato vigente es el código y `/docs`, no `specs/plan.md`.
 
@@ -64,3 +64,8 @@ desarrollador.
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
 
 - Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (`B008`).
+- Los campos de formulario se reciben con `Annotated[..., Form()]` por la misma razón: `Form()` como valor por defecto también dispara `B008`.
+- Una fecha sin zona horaria en un modelo SQLModel se declara con `sa_column=Column(DateTime)`. Sin eso, SQLModel rechaza el tipo al crear la tabla; la hora de Colombia se calcula con `timezone(timedelta(hours=-5))`.
+- Cuando una prueba compara un JSON exacto (por ejemplo `/api/progreso`), no agregue campos extra a la respuesta. Los datos adicionales para la vista se consultan aparte.
+- La contraseña del docente nunca se escribe en el código: se lee de `DOCENTE_CONTRASENA` y se guarda con PBKDF2-HMAC-SHA256 y sal aleatoria.
+- Las rutas de página redirigen con 303 cuando falta la sesión; las rutas de API responden 401. No confunda ambos comportamientos.
