@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Entrar a la plataforma{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <div class="logo" aria-hidden="true">★</div>
+    <h1>¡Hola! Vamos a leer</h1>
+    <p class="subtitulo">Escribe el código que te dio tu docente.</p>
+  </header>
+
+  <section class="tarjeta">
+    {% if error %}
+    <p class="aviso-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="formulario" action="/entrar" method="get">
+      <label for="codigo">Código de la clase</label>
+      <input
+        id="codigo"
+        name="codigo"
+        type="text"
+        maxlength="6"
+        placeholder="Ejemplo: LEC101"
+        autocomplete="off"
+        required
+      >
+      <button class="boton boton-principal" type="submit">Continuar</button>
+    </form>
+  </section>
+
+  <nav class="enlaces">
+    <a class="boton" href="/">Volver al inicio</a>
+  </nav>
+</main>
+{% endblock %}

@@ -86,3 +86,79 @@ h1 {
 
 .ayuda { font-size: 0.95rem; }
 .pie { margin-top: 32px; font-size: 0.85rem; color: #6b5f80; }
+
+/* Entrada del niño */
+.contenedor-ancho { max-width: 760px; }
+
+.formulario { display: grid; gap: 12px; text-align: left; }
+.formulario label { font-weight: 700; color: var(--morado); }
+.formulario input[type="text"] {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 3px solid var(--turquesa);
+  border-radius: 14px;
+  background: #fff;
+}
+.formulario .boton { margin-top: 8px; }
+
+.aviso-error {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  text-align: left;
+  color: #7a1f1f;
+  background: #ffe3e3;
+  border: 2px solid var(--coral);
+  border-radius: 12px;
+}
+
+.grupo { margin: 0 0 22px; padding: 0; border: 0; text-align: left; }
+.grupo legend { margin-bottom: 10px; font-weight: 700; color: var(--morado); }
+
+.lista-alias, .lista-avatares { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.opcion-alias input, .opcion-avatar input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcion-alias span {
+  display: inline-block;
+  padding: 10px 18px;
+  font-weight: 700;
+  background: #fff;
+  border: 3px solid var(--turquesa);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.opcion-avatar {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 104px;
+  padding: 10px 6px;
+  background: #fff;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.opcion-alias input:checked + span,
+.opcion-alias span:hover {
+  color: #fff;
+  background: var(--morado);
+  border-color: var(--morado);
+}
+
+.opcion-avatar img { display: block; }
+.opcion-avatar input:checked ~ span { color: var(--morado); font-weight: 700; }
+.opcion-avatar:has(input:checked) {
+  border-color: var(--morado);
+  box-shadow: 0 4px 0 var(--morado);
+  background: #f3edff;
+}
+.opcion-avatar span { font-size: 0.85rem; }

@@ -1,0 +1,55 @@
+# Taller 9 — MVP de la plataforma lúdica
+
+Bitácora de los prompts usados con el agente de IA, los resultados obtenidos y las lecciones de cada actividad. El desarrollo siguió el ciclo rojo → verde con pruebas de aceptación entregadas por el taller.
+
+## Actividad 1. Entrada del niño
+
+**Prompt usado (adaptado de la guía del taller):** implementar la entrada del niño con `SessionMiddleware`, `GET /api/clases/{codigo}/ninos`, `POST /api/ingreso`, `GET /api/yo`, `POST /api/salida`, y las páginas `/entrar` y `/entrar/{codigo}`. La prueba `tests/aceptacion/test_ingreso_nino.py` es el contrato; no se modifica. Los formularios usan `Annotated[..., Form()]` y las dependencias `Annotated`.
+
+**Resultados:**
+- Fase roja: 7 fallos y 1 error por rutas y plantillas inexistentes.
+- Fase verde: 31 pruebas aprobadas y `ruff check .` sin errores.
+- Prueba funcional: `/entrar/LEC101` mostró los alias de la clase y los 6 avatares; al elegir a Colibrí Veloz con el avatar jaguar, `/api/yo` respondió con la sesión abierta.
+- El avatar elegido se guarda en la base de datos y la sesión usa `SECRET_KEY` del entorno.
+
+**Lecciones:** las dependencias de FastAPI van con `Annotated` para evitar `B008`; las páginas también deben usar la dependencia de sesión de base de datos para que las pruebas con SQLite en memoria funcionen.
+
+## Actividad 2. Pantalla de juego
+
+**Prompt usado:** implementar la pantalla de juego con `GET /api/actividades/{id}/jugar`, `POST /api/actividades/{id}/respuestas`, `POST /api/intentos`, las páginas `/juego` y `/juego/{id}`, `juego.js` y `POST /salir`, sin exponer nunca `respuesta_correcta` antes de responder.
+
+**Resultados:** pendiente de completar en esta actividad.
+
+**Lecciones:** pendiente de completar en esta actividad.
+
+## Actividad 3. Regla de la mecánica: Misiones e insignias
+
+**Prompt usado:** implementar el contrato `specs/contrato-mecanica.md` con los modelos `Mision` e `InsigniaGanada`, el servicio `app/servicios/mecanica.py`, la misión inicial de Lectura y el endpoint `GET /api/progreso`.
+
+**Resultados:** pendiente de completar en esta actividad.
+
+**Lecciones:** pendiente de completar en esta actividad.
+
+## Actividad 4. Acceso del docente
+
+**Prompt usado:** implementar el ingreso del docente con hash PBKDF2-HMAC-SHA256, sesión independiente, protección de `POST`, `PUT` y `DELETE` de actividades, y la página `/docente/ingreso`.
+
+**Resultados:** pendiente de completar en esta actividad.
+
+**Lecciones:** pendiente de completar en esta actividad.
+
+## Actividad 5. Reporte de progreso
+
+**Prompt usado:** implementar `GET /api/reporte` y `/docente/reporte` con intentos, actividades distintas completadas, tiempo total de juego y filtro por alias.
+
+**Resultados:** pendiente de completar en esta actividad.
+
+**Lecciones:** pendiente de completar en esta actividad.
+
+## Actividad 6. Versión 1.0 y recorrido de aceptación
+
+**Prompt usado:** documentar la versión 1.0, actualizar README, STATE.md y AGENTS.md, publicar la etiqueta `v1.0` y ejecutar el recorrido H1–H6 sobre Render.
+
+**Resultados:** pendiente de completar en esta actividad.
+
+**Lecciones:** pendiente de completar en esta actividad.
