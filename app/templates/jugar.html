@@ -5,7 +5,12 @@
 {% block contenido %}
 <main class="contenedor contenedor-ancho">
   <header class="encabezado">
+    {% if mision %}
+    <p class="etiqueta">Misión: {{ mision.nombre }}</p>
+    <p class="progreso-mision">{{ mision_completadas }} de {{ mision_total }} actividades</p>
+    {% else %}
     <p class="etiqueta">Actividad {{ actividad.id }}</p>
+    {% endif %}
     <h1>{{ actividad.titulo }}</h1>
     <p class="subtitulo">{{ actividad.descripcion }}</p>
   </header>

@@ -6,6 +6,7 @@ from fastapi.responses import RedirectResponse
 from app.esquemas import ActividadJuego, IntentoEntrada, IntentoSalida, RespuestaEntrada
 from app.rutas.dependencias import NinoDep, SesionDep
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 
 router = APIRouter(tags=["Juego"])
 
@@ -50,6 +51,13 @@ def registrar_intento(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Actividad no encontrada"
         )
+    insignias_previas = set(servicio_mecanica.insignias(sesion, nino.id))
+    servicio_mecanica.al_registrar_intento(sesion, nino.id)
+    nuevas = [
+        mision_id
+        for mision_id in servicio_mecanica.insignias(sesion, nino.id)
+        if mision_id not in insignias_previas
+    ]
     return IntentoSalida(
         id=intento.id,
         actividad_id=intento.actividad_id,
@@ -57,7 +65,14 @@ def registrar_intento(
         total=intento.total,
         porcentaje=round(intento.aciertos * 100 / intento.total),
         fecha=intento.fecha,
+        insignias_nuevas=nuevas,
     )
+
+
+@router.get("/api/progreso")
+def progreso(nino: NinoDep, sesion: SesionDep) -> dict:
+    """Devuelve el progreso del niño en las misiones."""
+    return servicio_mecanica.progreso(sesion, nino.id)
 
 
 @router.post("/salir")
