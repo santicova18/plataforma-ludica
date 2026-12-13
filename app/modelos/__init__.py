@@ -1,9 +1,11 @@
 """Modelos de datos de la plataforma lúdica."""
 
-from datetime import datetime, timezone
+from datetime import datetime
 
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, DateTime
 from sqlmodel import Field, SQLModel
+
+from app.servicios.fechas import ahora_colombia
 
 
 class Clase(SQLModel, table=True):
@@ -51,4 +53,7 @@ class Intento(SQLModel, table=True):
     aciertos: int
     total: int
     duracion_segundos: int
-    fecha: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    fecha: datetime = Field(
+        default_factory=ahora_colombia,
+        sa_column=Column(DateTime, nullable=False),
+    )

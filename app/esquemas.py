@@ -1,5 +1,7 @@
 """Esquemas Pydantic para validación y serialización de la API."""
 
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -48,3 +50,54 @@ class ActividadSalida(BaseModel):
     descripcion: str
     orden: int
     preguntas: list[PreguntaSalida]
+
+
+class RespuestaEntrada(BaseModel):
+    """Respuesta de un niño a una pregunta de la actividad."""
+
+    pregunta_id: int
+    respuesta: str
+
+
+class IntentoEntrada(BaseModel):
+    """Datos para registrar un intento completado."""
+
+    actividad_id: int
+    aciertos: int = Field(ge=0)
+    total: int = Field(ge=1)
+    duracion_segundos: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validar_aciertos(self) -> "IntentoEntrada":
+        """Los aciertos no pueden superar el total de preguntas."""
+        if self.aciertos > self.total:
+            raise ValueError("Los aciertos no pueden superar el total de preguntas.")
+        return self
+
+
+class IntentoSalida(BaseModel):
+    """Intento registrado, con su porcentaje de aciertos."""
+
+    id: int
+    actividad_id: int
+    aciertos: int
+    total: int
+    porcentaje: int
+    fecha: datetime
+
+
+class PreguntaJuego(BaseModel):
+    """Pregunta que se muestra durante el juego, sin la respuesta correcta."""
+
+    id: int
+    enunciado: str
+    opciones: list[str]
+
+
+class ActividadJuego(BaseModel):
+    """Actividad con sus preguntas, sin respuestas correctas."""
+
+    id: int
+    titulo: str
+    descripcion: str
+    preguntas: list[PreguntaJuego]

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ actividad.titulo }}{% endblock %}
+
+{% block contenido %}
+<main class="contenedor contenedor-ancho">
+  <header class="encabezado">
+    <p class="etiqueta">Actividad {{ actividad.id }}</p>
+    <h1>{{ actividad.titulo }}</h1>
+    <p class="subtitulo">{{ actividad.descripcion }}</p>
+  </header>
+
+  <section
+    id="juego"
+    class="tarjeta"
+    data-actividad="{{ actividad.id }}"
+    data-total="{{ actividad.preguntas|length }}"
+  >
+    <p class="cargando">Cargando las preguntas…</p>
+  </section>
+
+  <nav class="enlaces">
+    <a class="boton" href="/juego">Volver a las actividades</a>
+  </nav>
+</main>
+<script src="/static/juego.js"></script>
+{% endblock %}

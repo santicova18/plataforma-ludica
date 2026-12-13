@@ -162,3 +162,51 @@ h1 {
   background: #f3edff;
 }
 .opcion-avatar span { font-size: 0.85rem; }
+
+/* Pantalla de juego */
+.encabezado-juego {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+}
+.encabezado-juego h1 { font-size: 1.5rem; }
+.encabezado-juego .subtitulo { margin: 4px 0 0; }
+.avatar-grande {
+  width: 92px;
+  height: 92px;
+  padding: 8px;
+  background: #fff;
+  border: 3px solid var(--turquesa);
+  border-radius: 24px;
+}
+
+.lista-actividades { display: grid; gap: 16px; margin-top: 24px; text-align: left; }
+.tarjeta-actividad { display: grid; gap: 16px; }
+.tarjeta-actividad h2 { margin: 4px 0 8px; color: var(--morado); }
+.etiqueta {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--turquesa);
+}
+.descripcion { margin: 0; color: #5b5170; }
+
+.formulario-salir { margin-top: 24px; }
+.progreso-pregunta { margin: 0 0 8px; font-weight: 700; color: var(--turquesa); }
+.enunciado { margin: 0 0 18px; text-align: left; color: var(--morado); }
+.opciones { display: grid; gap: 10px; }
+.opcion { width: 100%; text-align: left; }
+.opcion:disabled { opacity: 0.6; cursor: default; }
+.retroalimentacion {
+  margin: 18px 0 12px;
+  padding: 14px;
+  font-weight: 700;
+  border-radius: 14px;
+}
+.retroalimentacion.bien { color: #14532d; background: #dcfce7; border: 2px solid #22c55e; }
+.retroalimentacion.mal { color: #7a1f1f; background: #ffe3e3; border: 2px solid var(--coral); }
+.resultado { font-size: 1.2rem; font-weight: 700; }
+.cargando { color: #6b5f80; }

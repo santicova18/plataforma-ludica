@@ -7,6 +7,11 @@ from app.modelos import Clase, Nino
 AVATARES = ("colibri", "tortuga", "delfin", "jaguar", "buho", "rana")
 
 
+def obtener_nino(sesion: Session, nino_id: int | None) -> Nino | None:
+    """Devuelve el niño de la sesión o None si no existe."""
+    return sesion.get(Nino, nino_id) if nino_id is not None else None
+
+
 def buscar_clase(sesion: Session, codigo: str) -> Clase | None:
     """Busca una clase por su código de 6 caracteres."""
     return sesion.exec(select(Clase).where(Clase.codigo == codigo.upper())).first()

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titulo %}Tus actividades{% endblock %}
+
+{% block contenido %}
+<main class="contenedor contenedor-ancho">
+  <header class="encabezado encabezado-juego">
+    <img class="avatar-grande" src="/static/avatares/{{ nino.avatar }}.svg" alt="Tu avatar">
+    <div>
+      <h1>¡Hola, {{ nino.alias }}!</h1>
+      <p class="subtitulo">Elige una actividad para leer y jugar.</p>
+    </div>
+  </header>
+
+  {% if error %}
+  <p class="aviso-error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  <section class="lista-actividades">
+    {% for actividad in actividades %}
+    <article class="tarjeta tarjeta-actividad">
+      <div>
+        <p class="etiqueta">Actividad {{ actividad.orden }}</p>
+        <h2>{{ actividad.titulo }}</h2>
+        <p class="descripcion">{{ actividad.descripcion }}</p>
+      </div>
+      <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+    </article>
+    {% else %}
+    <p class="tarjeta">Todavía no hay actividades. Vuelve pronto.</p>
+    {% endfor %}
+  </section>
+
+  <form class="formulario-salir" action="/salir" method="post">
+    <button class="boton" type="submit">Salir</button>
+  </form>
+</main>
+{% endblock %}

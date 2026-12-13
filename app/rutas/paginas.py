@@ -9,6 +9,8 @@ from fastapi.templating import Jinja2Templates
 
 from app import proyecto
 from app.rutas.dependencias import SesionDep
+from app.servicios import actividades as servicio_actividades
+from app.servicios import juego as servicio_juego
 from app.servicios import ninos as servicio_ninos
 from app.servicios.ninos import AVATARES
 
@@ -81,6 +83,45 @@ def ingresar_desde_formulario(
         )
     request.session["nino_id"] = nino.id
     return RedirectResponse("/juego", status_code=303)
+
+
+@router.get("/juego", response_class=HTMLResponse)
+def pagina_juego(request: Request, sesion: SesionDep):
+    """Muestra las actividades del curso al niño que ya entró."""
+    nino = servicio_ninos.obtener_nino(sesion, request.session.get("nino_id"))
+    if nino is None:
+        return RedirectResponse("/entrar", status_code=303)
+    actividades = servicio_actividades.listar_actividades(sesion)
+    return plantillas.TemplateResponse(
+        request,
+        "juego.html",
+        {"nino": nino, "actividades": actividades},
+    )
+
+
+@router.get("/juego/{actividad_id}", response_class=HTMLResponse)
+def pagina_jugar(request: Request, actividad_id: int, sesion: SesionDep):
+    """Muestra la pantalla para resolver una actividad."""
+    nino = servicio_ninos.obtener_nino(sesion, request.session.get("nino_id"))
+    if nino is None:
+        return RedirectResponse("/entrar", status_code=303)
+    actividad = servicio_juego.actividad_para_jugar(sesion, actividad_id)
+    if actividad is None:
+        return plantillas.TemplateResponse(
+            request,
+            "juego.html",
+            {
+                "nino": nino,
+                "actividades": servicio_actividades.listar_actividades(sesion),
+                "error": "No encontramos esa actividad.",
+            },
+            status_code=404,
+        )
+    return plantillas.TemplateResponse(
+        request,
+        "jugar.html",
+        {"nino": nino, "actividad": actividad},
+    )
 
 
 @router.get("/sw.js")
