@@ -49,6 +49,7 @@ class ActividadSalida(BaseModel):
     titulo: str
     descripcion: str
     orden: int
+    mision_id: int | None = None
     preguntas: list[PreguntaSalida]
 
 
@@ -84,6 +85,7 @@ class IntentoSalida(BaseModel):
     total: int
     porcentaje: int
     fecha: datetime
+    insignias_nuevas: list[int] = Field(default_factory=list)
 
 
 class PreguntaJuego(BaseModel):
@@ -100,4 +102,5 @@ class ActividadJuego(BaseModel):
     id: int
     titulo: str
     descripcion: str
+    mision_id: int | None = None
     preguntas: list[PreguntaJuego]

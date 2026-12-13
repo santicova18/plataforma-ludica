@@ -19,6 +19,7 @@ def actividad_para_jugar(sesion: Session, actividad_id: int) -> ActividadJuego |
         id=actividad.id,
         titulo=actividad.titulo,
         descripcion=actividad.descripcion,
+        mision_id=actividad.mision_id,
         preguntas=[
             PreguntaJuego(id=pregunta.id, enunciado=pregunta.enunciado, opciones=pregunta.opciones)
             for pregunta in preguntas

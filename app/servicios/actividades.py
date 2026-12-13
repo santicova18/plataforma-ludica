@@ -16,6 +16,7 @@ def _construir_actividad_salida(sesion: Session, actividad: Actividad) -> Activi
         titulo=actividad.titulo,
         descripcion=actividad.descripcion,
         orden=actividad.orden,
+        mision_id=actividad.mision_id,
         preguntas=[PreguntaSalida.model_validate(p) for p in preguntas],
     )
 

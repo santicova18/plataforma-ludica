@@ -2,7 +2,7 @@
 
 from sqlmodel import Session, select
 
-from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.modelos import Actividad, Clase, Mision, Nino, Pregunta
 
 ACTIVIDADES_INICIALES = [
     {
@@ -157,6 +157,19 @@ def cargar_datos_iniciales(sesion: Session) -> None:
     sesion.commit()
     sesion.refresh(clase)
 
+    mision = Mision(
+        nombre="La expedición de los cuentos",
+        historia=(
+            "Tres amigos del bosque salieron a buscar historias escondidas entre los "
+            "árboles. Para completar la expedición deben leer los tres cuentos y "
+            "responder con al menos el 60 % de aciertos. Al final los espera una "
+            "insignia de lector aventurero."
+        ),
+    )
+    sesion.add(mision)
+    sesion.commit()
+    sesion.refresh(mision)
+
     ninos = [
         Nino(alias="Colibrí Veloz", avatar="colibri", clase_id=clase.id),
         Nino(alias="Búho Sabio", avatar="buho", clase_id=clase.id),
@@ -170,6 +183,7 @@ def cargar_datos_iniciales(sesion: Session) -> None:
             titulo=datos_act["titulo"],
             descripcion=datos_act["descripcion"],
             orden=datos_act["orden"],
+            mision_id=mision.id,
         )
         sesion.add(actividad)
         sesion.commit()

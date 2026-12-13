@@ -113,6 +113,11 @@ if (contenedor) {
           `Acertaste ${intento.aciertos} de ${intento.total} preguntas (${intento.porcentaje} %).`
         )
       );
+      if (intento.insignias_nuevas && intento.insignias_nuevas.length > 0) {
+        contenedor.append(
+          elemento("p", "insignia insignia-nueva", "★ ¡Ganaste una insignia por completar la misión!")
+        );
+      }
       const volver = elemento("a", "boton boton-principal", "Volver a las actividades");
       volver.href = "/juego";
       contenedor.append(volver);

@@ -30,9 +30,13 @@ Bitácora de los prompts usados con el agente de IA, los resultados obtenidos y 
 
 **Prompt usado:** implementar el contrato `specs/contrato-mecanica.md` con los modelos `Mision` e `InsigniaGanada`, el servicio `app/servicios/mecanica.py`, la misión inicial de Lectura y el endpoint `GET /api/progreso`.
 
-**Resultados:** pendiente de completar en esta actividad.
+**Resultados:**
+- Fase roja: la prueba no pudo importar `Mision` desde `app.modelos`.
+- Fase verde: 53 pruebas aprobadas y `ruff check .` sin errores.
+- Prueba funcional: con tres intentos de 5/5, `/juego` mostró «3 de 3 actividades» y «★ Insignia ganada»; `/api/progreso` respondió con el JSON del contrato y `"insignia": true`.
+- La insignia se otorgó una sola vez y quedó asociada al niño de la sesión.
 
-**Lecciones:** pendiente de completar en esta actividad.
+**Lecciones:** el umbral se compara con enteros (`aciertos * 100 >= total * 60`) para evitar errores de redondeo; el progreso público no debe agregar campos extra porque la prueba compara el JSON exacto, así que la historia de la misión se consulta aparte para la vista.
 
 ## Actividad 4. Acceso del docente
 

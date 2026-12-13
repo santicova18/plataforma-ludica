@@ -8,9 +8,11 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
+from app.modelos import Mision
 from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
 from app.servicios.ninos import AVATARES
 
@@ -85,17 +87,35 @@ def ingresar_desde_formulario(
     return RedirectResponse("/juego", status_code=303)
 
 
+def _contexto_de_juego(sesion, nino) -> dict:
+    """Agrupa las actividades por misión para la pantalla de juego."""
+    actividades = servicio_actividades.listar_actividades(sesion)
+    progreso = servicio_mecanica.progreso(sesion, nino.id)
+    ids_de_misiones = {mision["id"] for mision in progreso["misiones"]}
+    for mision in progreso["misiones"]:
+        mision["actividades"] = [
+            actividad for actividad in actividades if actividad.mision_id == mision["id"]
+        ]
+        mision_modelo = sesion.get(Mision, mision["id"])
+        mision["historia"] = mision_modelo.historia if mision_modelo else ""
+    otras = [
+        actividad
+        for actividad in actividades
+        if actividad.mision_id is None or actividad.mision_id not in ids_de_misiones
+    ]
+    return {"nino": nino, "misiones": progreso["misiones"], "otras": otras}
+
+
 @router.get("/juego", response_class=HTMLResponse)
 def pagina_juego(request: Request, sesion: SesionDep):
-    """Muestra las actividades del curso al niño que ya entró."""
+    """Muestra las misiones y actividades del curso al niño que ya entró."""
     nino = servicio_ninos.obtener_nino(sesion, request.session.get("nino_id"))
     if nino is None:
         return RedirectResponse("/entrar", status_code=303)
-    actividades = servicio_actividades.listar_actividades(sesion)
     return plantillas.TemplateResponse(
         request,
         "juego.html",
-        {"nino": nino, "actividades": actividades},
+        _contexto_de_juego(sesion, nino),
     )
 
 
@@ -107,21 +127,20 @@ def pagina_jugar(request: Request, actividad_id: int, sesion: SesionDep):
         return RedirectResponse("/entrar", status_code=303)
     actividad = servicio_juego.actividad_para_jugar(sesion, actividad_id)
     if actividad is None:
-        return plantillas.TemplateResponse(
-            request,
-            "juego.html",
-            {
-                "nino": nino,
-                "actividades": servicio_actividades.listar_actividades(sesion),
-                "error": "No encontramos esa actividad.",
-            },
-            status_code=404,
+        contexto = _contexto_de_juego(sesion, nino)
+        contexto["error"] = "No encontramos esa actividad."
+        return plantillas.TemplateResponse(request, "juego.html", contexto, status_code=404)
+
+    contexto = {"nino": nino, "actividad": actividad}
+    if actividad.mision_id is not None:
+        mision = sesion.get(Mision, actividad.mision_id)
+        completadas, total = servicio_mecanica.progreso_mision(
+            sesion, nino.id, actividad.mision_id
         )
-    return plantillas.TemplateResponse(
-        request,
-        "jugar.html",
-        {"nino": nino, "actividad": actividad},
-    )
+        contexto.update(
+            {"mision": mision, "mision_completadas": completadas, "mision_total": total}
+        )
+    return plantillas.TemplateResponse(request, "jugar.html", contexto)
 
 
 @router.get("/sw.js")
