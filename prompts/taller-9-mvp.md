@@ -42,9 +42,13 @@ Bitácora de los prompts usados con el agente de IA, los resultados obtenidos y 
 
 **Prompt usado:** implementar el ingreso del docente con hash PBKDF2-HMAC-SHA256, sesión independiente, protección de `POST`, `PUT` y `DELETE` de actividades, y la página `/docente/ingreso`.
 
-**Resultados:** pendiente de completar en esta actividad.
+**Resultados:**
+- Fase roja: `ImportError: cannot import name 'Docente'` y el `git diff` del contrato actualizado.
+- Fase verde: 65 pruebas aprobadas y `ruff check .` sin errores; PBKDF2 tarda unos segundos por prueba.
+- Swagger: `POST /api/actividades` respondió 401 sin sesión y 201 después de `POST /api/docente/ingreso`; la contraseña nunca apareció en las capturas.
+- El docente inicial se crea solo si `DOCENTE_CONTRASENA` existe en el entorno.
 
-**Lecciones:** pendiente de completar en esta actividad.
+**Lecciones:** la contraseña se guarda como `iteraciones$sal$hash` y se compara con `hmac.compare_digest`; las variables de entorno no se escriben en el repositorio ni en las evidencias.
 
 ## Actividad 5. Reporte de progreso
 

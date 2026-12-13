@@ -7,6 +7,7 @@ from sqlmodel import Session
 
 from app.db import obtener_sesion
 from app.esquemas import ActividadEntrada, ActividadSalida
+from app.rutas.dependencias import DocenteDep
 from app.servicios import actividades as servicio_actividades
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
@@ -21,7 +22,7 @@ def listar(sesion: SesionDep) -> list[ActividadSalida]:
 
 
 @router.post("", response_model=ActividadSalida, status_code=status.HTTP_201_CREATED)
-def crear(datos: ActividadEntrada, sesion: SesionDep) -> ActividadSalida:
+def crear(datos: ActividadEntrada, sesion: SesionDep, _docente: DocenteDep) -> ActividadSalida:
     """Crea una nueva actividad con sus preguntas."""
     return servicio_actividades.crear_actividad(sesion, datos)
 
@@ -39,7 +40,10 @@ def obtener(actividad_id: int, sesion: SesionDep) -> ActividadSalida:
 
 @router.put("/{actividad_id}", response_model=ActividadSalida)
 def actualizar(
-    actividad_id: int, datos: ActividadEntrada, sesion: SesionDep
+    actividad_id: int,
+    datos: ActividadEntrada,
+    sesion: SesionDep,
+    _docente: DocenteDep,
 ) -> ActividadSalida:
     """Actualiza una actividad y reemplaza sus preguntas."""
     actividad = servicio_actividades.actualizar_actividad(sesion, actividad_id, datos)
@@ -51,7 +55,7 @@ def actualizar(
 
 
 @router.delete("/{actividad_id}", status_code=status.HTTP_204_NO_CONTENT)
-def eliminar(actividad_id: int, sesion: SesionDep) -> Response:
+def eliminar(actividad_id: int, sesion: SesionDep, _docente: DocenteDep) -> Response:
     """Elimina una actividad y sus preguntas asociadas."""
     eliminada = servicio_actividades.eliminar_actividad(sesion, actividad_id)
     if not eliminada:
